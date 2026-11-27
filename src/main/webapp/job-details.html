@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Details - JobConnect</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fb;
+            color: #222;
+        }
+
+        header {
+            background-color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 80%;
+            margin: 50px auto;
+        }
+
+        .job-details {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        h2 {
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 25px;
+            line-height: 2;
+        }
+
+        .apply-btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .apply-btn:hover {
+            background-color: #1e40af;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        JobConnect
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="JobServlet">Jobs</a>
+
+        <a href="login.html">Login</a>
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <div class="job-details">
+
+        <h1>Java Developer</h1>
+
+        <p class="info">
+            🏢 <b>Company:</b> ABC Technologies
+        </p>
+
+        <p class="info">
+            📍 <b>Location:</b> Pune
+        </p>
+
+        <p class="info">
+            💰 <b>Salary:</b> ₹4 - ₹7 LPA
+        </p>
+
+        <p class="info">
+            💼 <b>Experience:</b> Fresher / 0-2 Years
+        </p>
+
+
+        <h2>Job Description</h2>
+
+        <p>
+            We are looking for a Java Developer to join our
+            development team. The candidate will work on
+            Java-based web applications and backend systems.
+        </p>
+
+
+        <h2>Required Skills</h2>
+
+        <ul>
+
+            <li>Core Java</li>
+
+            <li>SQL</li>
+
+            <li>HTML and CSS</li>
+
+            <li>JDBC</li>
+
+            <li>Servlet and JSP</li>
+
+        </ul>
+
+
+        <!-- Apply Job Form -->
+
+        <form action="ApplyJobServlet" method="post">
+
+            <input
+                type="hidden"
+                name="jobId"
+                value="1">
+
+            <button
+                type="submit"
+                class="apply-btn">
+
+                Apply Now
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

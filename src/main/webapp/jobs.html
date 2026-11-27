@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobConnect - Jobs</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            width: 84%;
+            margin: 40px auto;
+        }
+
+        .page-title {
+            margin-bottom: 30px;
+        }
+
+        .page-title h1 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .filters {
+            background: white;
+            padding: 20px;
+
+            display: flex;
+            gap: 15px;
+
+            border-radius: 8px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+
+            margin-bottom: 30px;
+        }
+
+        .filters input,
+        .filters select {
+            flex: 1;
+
+            padding: 12px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 6px;
+        }
+
+        .search-btn {
+            padding: 12px 25px;
+
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+        }
+
+        .jobs-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .job-card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .job-card h2 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .job-info {
+            color: #555;
+            margin: 8px 0;
+        }
+
+        .skills {
+            margin: 15px 0;
+        }
+
+        .skill {
+            display: inline-block;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            padding: 6px 10px;
+
+            margin-right: 5px;
+
+            border-radius: 4px;
+
+            font-size: 13px;
+        }
+
+        .details-btn {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 10px 18px;
+
+            background: #2563eb;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 5px;
+        }
+
+        @media(max-width: 800px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .jobs-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        JobConnect
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="login.html">Login</a>
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <div class="page-title">
+
+        <h1>Find Jobs</h1>
+
+        <p>
+            Find the right opportunity for your career.
+        </p>
+
+    </div>
+
+
+    <div class="filters">
+
+        <input
+            type="text"
+            placeholder="Job title or keyword">
+
+        <input
+            type="text"
+            placeholder="Location">
+
+        <select>
+
+            <option>Experience</option>
+            <option>Fresher</option>
+            <option>0-2 Years</option>
+            <option>2-5 Years</option>
+
+        </select>
+
+        <button class="search-btn">
+            Search
+        </button>
+
+    </div>
+
+
+    <div class="jobs-container">
+
+
+        <div class="job-card">
+
+            <h2>Java Developer</h2>
+
+            <p class="job-info">
+                🏢 ABC Technologies
+            </p>
+
+            <p class="job-info">
+                📍 Pune
+            </p>
+
+            <p class="job-info">
+                💰 ₹4 - ₹7 LPA
+            </p>
+
+            <p class="job-info">
+                💼 Fresher / 0-2 Years
+            </p>
+
+            <div class="skills">
+
+                <span class="skill">Java</span>
+                <span class="skill">SQL</span>
+                <span class="skill">JDBC</span>
+
+            </div>
+
+            <a
+                href="job-details.html"
+                class="details-btn">
+
+                View Details
+
+            </a>
+
+        </div>
+
+
+        <div class="job-card">
+
+            <h2>Software Tester</h2>
+
+            <p class="job-info">
+                🏢 XYZ Solutions
+            </p>
+
+            <p class="job-info">
+                📍 Bangalore
+            </p>
+
+            <p class="job-info">
+                💰 ₹3 - ₹6 LPA
+            </p>
+
+            <p class="job-info">
+                💼 Fresher / 0-2 Years
+            </p>
+
+            <div class="skills">
+
+                <span class="skill">Manual Testing</span>
+                <span class="skill">SQL</span>
+                <span class="skill">Selenium</span>
+
+            </div>
+
+            <a
+                href="job-details.html"
+                class="details-btn">
+
+                View Details
+
+            </a>
+
+        </div>
+
+
+        <div class="job-card">
+
+            <h2>Frontend Developer</h2>
+
+            <p class="job-info">
+                🏢 Tech Solutions
+            </p>
+
+            <p class="job-info">
+                📍 Mumbai
+            </p>
+
+            <p class="job-info">
+                💰 ₹4 - ₹8 LPA
+            </p>
+
+            <p class="job-info">
+                💼 0-2 Years
+            </p>
+
+            <div class="skills">
+
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">JavaScript</span>
+
+            </div>
+
+            <a
+                href="job-details.html"
+                class="details-btn">
+
+                View Details
+
+            </a>
+
+        </div>
+
+
+        <div class="job-card">
+
+            <h2>SQL Developer</h2>
+
+            <p class="job-info">
+                🏢 Data Systems
+            </p>
+
+            <p class="job-info">
+                📍 Hyderabad
+            </p>
+
+            <p class="job-info">
+                💰 ₹4 - ₹7 LPA
+            </p>
+
+            <p class="job-info">
+                💼 0-2 Years
+            </p>
+
+            <div class="skills">
+
+                <span class="skill">Oracle SQL</span>
+                <span class="skill">PL/SQL</span>
+
+            </div>
+
+            <a
+                href="job-details.html"
+                class="details-btn">
+
+                View Details
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JobConnect - Recruiter Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 84%;
+            margin: 40px auto;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        @media(max-width: 800px) {
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        JobConnect
+    </div>
+
+    <nav>
+
+        <a href="recruiter-dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="post-job.html">
+            Post Job
+        </a>
+
+        <a href="manage-jobs.html">
+            Manage Jobs
+        </a>
+
+        <a href="applicants.html">
+            Applicants
+        </a>
+
+       <a href="LogoutServlet">Logout</a>
+            
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <h1>Recruiter Dashboard</h1>
+
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Total Jobs</h3>
+
+            <div class="number">
+                8
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Active Jobs</h3>
+
+            <div class="number">
+                6
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Total Applicants</h3>
+
+            <div class="number">
+                42
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Pending Applications</h3>
+
+            <div class="number">
+                12
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <h2>Quick Actions</h2>
+
+        <a href="post-job.html" class="btn">
+        Post New Job
+        </a>
+        <a href="manage-jobs.html" class="btn">
+            Manage Jobs
+        </a>
+
+        <a href="applicants.html" class="btn">
+            View Applicants
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

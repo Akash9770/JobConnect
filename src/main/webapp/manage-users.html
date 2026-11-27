@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JobConnect - Manage Users</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 20px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 84%;
+            margin: 40px auto;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+        }
+
+        .btn {
+            padding: 7px 12px;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .activate {
+            background: #16a34a;
+        }
+
+        .deactivate {
+            background: #f59e0b;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        JobConnect Admin
+    </div>
+
+    <nav>
+
+        <a href="admin-dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="admin-jobs.html">
+            Jobs
+        </a>
+
+        <a href="manage-applications.html">
+            Applications
+        </a>
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <h1>Manage Users</h1>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>Rahul Sharma</td>
+
+                    <td>
+                        rahul@example.com
+                    </td>
+
+                    <td>
+                        Job Seeker
+                    </td>
+
+                    <td>
+                        Active
+                    </td>
+
+                    <td>
+
+                        <a href="#" class="btn deactivate">
+                            Deactivate
+                        </a>
+
+                        <a href="#" class="btn delete">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>ABC Technologies</td>
+
+                    <td>
+                        hr@abc.com
+                    </td>
+
+                    <td>
+                        Recruiter
+                    </td>
+
+                    <td>
+                        Active
+                    </td>
+
+                    <td>
+
+                        <a href="#" class="btn deactivate">
+                            Deactivate
+                        </a>
+
+                        <a href="#" class="btn delete">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Applicants - JobConnect</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fb;
+            color: #222;
+        }
+
+        header {
+            background-color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 80%;
+            margin: 50px auto;
+        }
+
+        h1 {
+            color: #2563eb;
+            margin-bottom: 30px;
+        }
+
+        .applicant-card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .applicant-card h2 {
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .info {
+            margin: 10px 0;
+        }
+
+        select {
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .update-btn {
+            padding: 10px 18px;
+            margin-left: 10px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background-color: #1e40af;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background-color: #555;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        JobConnect
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="recruiter-dashboard.html">Dashboard</a>
+
+        <a href="post-job.html">Post Job</a>
+
+        <a href="manage-jobs.html">Manage Jobs</a>
+
+       <a href="LogoutServlet">Logout</a>
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <h1>Job Applicants</h1>
+
+
+    <div class="applicant-card">
+
+        <h2>View Applicants</h2>
+
+        <p class="info">
+            View applicants and update their application status.
+        </p>
+
+        <a
+            href="ApplicantsServlet"
+            class="view-btn">
+
+            View Applicants
+
+        </a>
+
+    </div>
+
+
+    <!--
+        Status update form
+
+        Example for an application
+    -->
+
+    <div class="applicant-card">
+
+        <h2>Update Application Status</h2>
+
+        <p class="info">
+            Enter Application ID and select the new status.
+        </p>
+
+
+        <form
+            action="UpdateApplicationServlet"
+            method="post">
+
+
+            <label>
+                Application ID:
+            </label>
+
+            <br>
+
+            <input
+                type="number"
+                name="applicationId"
+                placeholder="Enter application ID"
+                required>
+
+            <br><br>
+
+
+            <label>
+                Application Status:
+            </label>
+
+            <br>
+
+            <select
+                name="status"
+                required>
+
+                <option value="">
+                    Select Status
+                </option>
+
+                <option value="Applied">
+                    Applied
+                </option>
+
+                <option value="Under Review">
+                    Under Review
+                </option>
+
+                <option value="Shortlisted">
+                    Shortlisted
+                </option>
+
+                <option value="Selected">
+                    Selected
+                </option>
+
+                <option value="Rejected">
+                    Rejected
+                </option>
+
+            </select>
+
+
+            <button
+                type="submit"
+                class="update-btn">
+
+                Update Status
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

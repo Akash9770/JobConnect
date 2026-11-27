@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JobConnect - Manage Jobs</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 20px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 84%;
+            margin: 40px auto;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+        }
+
+        .remove {
+            background: #dc2626;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        JobConnect Admin
+    </div>
+
+    <nav>
+
+        <a href="admin-dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="manage-users.html">
+            Users
+        </a>
+
+        <a href="manage-applications.html">
+            Applications
+        </a>
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <h1>Manage Jobs</h1>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Job</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Recruiter</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        Java Developer
+                    </td>
+
+                    <td>
+                        ABC Technologies
+                    </td>
+
+                    <td>
+                        Pune
+                    </td>
+
+                    <td>
+                        ABC HR
+                    </td>
+
+                    <td>
+                        Active
+                    </td>
+
+                    <td>
+
+                        <a href="#" class="remove">
+                            Remove
+                        </a>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        Software Tester
+                    </td>
+
+                    <td>
+                        XYZ Solutions
+                    </td>
+
+                    <td>
+                        Bangalore
+                    </td>
+
+                    <td>
+                        XYZ HR
+                    </td>
+
+                    <td>
+                        Active
+                    </td>
+
+                    <td>
+
+                        <a href="#" class="remove">
+                            Remove
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

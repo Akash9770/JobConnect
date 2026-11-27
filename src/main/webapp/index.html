@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JobConnect - Find Your Dream Job</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: #222;
+        }
+
+        /* Navbar */
+        nav {
+            height: 70px;
+            background-color:#2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            background-color: white;
+            color: #1e3a8a !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 80px;
+            background-color: #eaf0ff;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 19px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .primary-btn {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .secondary-btn {
+            background-color: white;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .hero-box {
+            width: 400px;
+            height: 280px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-box h2 {
+            color: #1e3a8a;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .hero-box p {
+            color: #666;
+            text-align: center;
+            padding: 0 30px;
+        }
+
+        /* Features */
+        .features {
+            padding: 60px 80px;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 32px;
+            color: #1e3a8a;
+            margin-bottom: 40px;
+        }
+
+        .feature-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            width: 280px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .feature-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* Mobile */
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 40px 25px;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-box {
+                width: 100%;
+                margin-top: 40px;
+            }
+
+            .features {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+
+        <div class="logo">
+            JobConnect
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="jobs.html">Jobs</a>
+            <a href="register.html">Register</a>
+            <a href="login.html" class="login-btn">Login</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Find Your Dream Job</h1>
+
+            <p>
+                JobConnect helps job seekers discover opportunities
+                and connect with recruiters. Find the right job and
+                take the next step in your career.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="jobs.html" class="btn primary-btn">
+                    Browse Jobs
+                </a>
+
+                <a href="register.html" class="btn secondary-btn">
+                    Create Account
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-box">
+
+            <h2>💼 JobConnect</h2>
+
+            <p>
+                Connect with opportunities.
+                Build your career.
+                Find your future.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features Section -->
+
+    <section class="features">
+
+        <h2>Why Choose JobConnect?</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+
+                <h3>🔍 Find Jobs</h3>
+
+                <p>
+                    Search and explore available job
+                    opportunities according to your skills
+                    and experience.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>📄 Easy Application</h3>
+
+                <p>
+                    Apply for jobs easily and track your
+                    application status from your dashboard.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>🏢 Recruiters</h3>
+
+                <p>
+                    Recruiters can post jobs, manage applicants
+                    and find suitable candidates.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 JobConnect. All Rights Reserved.
+        </p>
+
+        <p>
+            Connecting Talent With Opportunities
+        </p>
+
+    </footer>
+
+</body>
+</html>

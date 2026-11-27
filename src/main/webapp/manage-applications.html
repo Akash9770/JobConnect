@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JobConnect - Manage Applications</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 20px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 84%;
+            margin: 40px auto;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+        }
+
+        .status {
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        JobConnect Admin
+    </div>
+
+    <nav>
+
+        <a href="admin-dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="manage-users.html">
+            Users
+        </a>
+
+        <a href="admin-jobs.html">
+            Jobs
+        </a>
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <h1>Manage Applications</h1>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Applicant</th>
+                    <th>Job</th>
+                    <th>Company</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        Rahul Sharma
+                    </td>
+
+                    <td>
+                        Java Developer
+                    </td>
+
+                    <td>
+                        ABC Technologies
+                    </td>
+
+                    <td>
+                        01/10/2026
+                    </td>
+
+                    <td>
+
+                        <span class="status">
+                            Under Review
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        Priya Singh
+                    </td>
+
+                    <td>
+                        Software Tester
+                    </td>
+
+                    <td>
+                        XYZ Solutions
+                    </td>
+
+                    <td>
+                        30/09/2026
+                    </td>
+
+                    <td>
+
+                        <span class="status">
+                            Applied
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

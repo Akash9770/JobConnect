@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JobConnect - My Applications</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 84%;
+            margin: 40px auto;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        JobConnect
+    </div>
+
+    <nav>
+
+        <a href="JobSeekerDashboardServlet">
+            Dashboard
+        </a>
+
+        <a href="jobs.html">
+            Jobs
+        </a>
+
+        <a href="ApplicationServlent">
+            Applications
+        </a>
+
+       <a href="LogoutServlet">Logout</a>
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <div class="welcome">
+
+        <h1>My Applications</h1>
+
+        <p>
+            View all your submitted job applications.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            Your Applications
+        </h2>
+
+        <p style="margin-top: 10px;">
+            Click below to view your applications and their current status.
+        </p>
+
+        <a href="ApplicationServlent" class="btn">
+            View My Applications
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
