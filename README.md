@@ -2,6 +2,864 @@
 
 ## 📌 Project Overview
 
+JobConnect is a role-based online job portal developed using **HTML, CSS, Java Servlets, JDBC, Oracle Database, and Apache Tomcat**.
+
+The application connects **Job Seekers, Recruiters, and Administrators** through a single platform for job searching, job posting, online applications, applicant management, and application status tracking.
+
+---
+
+## 🎯 Objectives
+
+- Provide an online platform for job seekers to search and apply for jobs.
+- Allow recruiters to post and manage job openings.
+- Allow recruiters to view applicants and update application status.
+- Provide administrators with centralized control over users, jobs, and applications.
+- Maintain job and application data using an Oracle database.
+- Implement role-based authentication and access control.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Usage |
+|---|---|
+| HTML5 | Frontend structure |
+| CSS3 | User interface and styling |
+| Java | Backend programming |
+| Java Servlets | Server-side request handling |
+| JDBC | Database connectivity |
+| Oracle Database | Data storage |
+| Apache Tomcat 10.1 | Web server |
+| Eclipse | Development environment |
+| Git & GitHub | Version control |
+
+---
+
+## 👥 User Roles
+
+### 1. Job Seeker
+
+Job seekers can:
+
+- Register an account
+- Login securely
+- Search available jobs
+- Filter jobs by keyword, location, and experience
+- View job details
+- Apply for jobs
+- View submitted applications
+- Track application status
+- Logout from the system
+
+### 2. Recruiter
+
+Recruiters can:
+
+- Login as a recruiter
+- Access recruiter dashboard
+- Post new jobs
+- Manage their posted jobs
+- View applicants
+- Update application status
+- Manage recruitment activities
+
+### 3. Administrator
+
+Administrators can:
+
+- Access admin dashboard
+- Manage users
+- Activate or deactivate users
+- Manage jobs
+- Open or close jobs
+- Manage applications
+- Update application status
+- Monitor the overall system
+
+---
+
+## ⭐ Main Features
+
+- User Registration
+- User Login
+- Role-Based Dashboard
+- Job Search
+- Job Filtering
+- Job Details
+- Online Job Application
+- Duplicate Application Prevention
+- Application Tracking
+- Recruiter Job Posting
+- Applicant Management
+- Application Status Management
+- User Management
+- Job Management
+- Admin Management
+- Session-Based Authentication
+- Logout and Session Invalidation
+
+---
+
+## 🗄️ Database Design
+
+The project uses **Oracle Database**.
+
+### Main Tables
+
+```text
+USERS
+JOBS1
+APPLICATIONS
+```
+
+### USERS
+
+Stores information about registered users.
+
+Important fields:
+
+```text
+USER_ID
+FIRST_NAME
+LAST_NAME
+EMAIL
+PHONE
+PASSWORD
+ACCOUNT_TYPE
+STATUS
+```
+
+### JOBS1
+
+Stores job posting information.
+
+Important fields:
+
+```text
+JOB_ID
+JOB_TITLE
+COMPANY_NAME
+LOCATION
+SALARY
+EXPERIENCE
+SKILLS
+DESCRIPTION
+RECRUITER_ID
+STATUS
+POSTED_DATE
+```
+
+### APPLICATIONS
+
+Stores job applications submitted by job seekers.
+
+Important fields:
+
+```text
+APPLICATION_ID
+USER_ID
+JOB_ID
+APPLIED_DATE
+STATUS
+```
+
+### Database Relationships
+
+```text
+USERS
+  │
+  ├──────────────┐
+  │              │
+  ▼              ▼
+JOBS1       APPLICATIONS
+  │              │
+  └──────────────┘
+```
+
+The `APPLICATIONS` table connects users with jobs through foreign keys.
+
+---
+
+## 🔢 Sequences and Triggers
+
+The project uses Oracle sequences and triggers for automatic ID generation.
+
+### Sequences
+
+```text
+USERS_SEQ
+JOBS1_SEQ
+APPLICATIONS_SEQ
+```
+
+### Triggers
+
+```text
+USERS_TRIGGER
+JOBS1_TRIGGER
+APPLICATIONS_TRIGGER
+```
+
+These automatically generate IDs when new records are inserted.
+
+---
+
+## 📁 Project Structure
+
+```text
+JobConnect1
+│
+├── database
+│   └── jobconnect_database.sql
+│
+├── src
+│   └── main
+│       ├── java
+│       │   └── com
+│       │       └── jobconnect
+│       │           ├── DBConnection.java
+│       │           └── servlet
+│       │               ├── LoginServlet.java
+│       │               ├── LogoutServlet.java
+│       │               ├── RegisterServlet.java
+│       │               ├── JobServlet.java
+│       │               ├── ApplyJobServlet.java
+│       │               ├── ApplicationServlet.java
+│       │               ├── PostJobServlet.java
+│       │               ├── ManageJobsServlet.java
+│       │               ├── ApplicantsServlet.java
+│       │               ├── UpdateApplicationServlet.java
+│       │               ├── ManageUsersServlet.java
+│       │               └── ...
+│       │
+│       └── webapp
+│           ├── index.html
+│           ├── login.html
+│           ├── register.html
+│           ├── jobs.html
+│           ├── job-details.html
+│           ├── dashboard.html
+│           ├── applications.html
+│           ├── recruiter-dashboard.html
+│           ├── post-job.html
+│           ├── manage-jobs.html
+│           ├── applicants.html
+│           ├── admin-dashboard.html
+│           ├── manage-users.html
+│           ├── admin-jobs.html
+│           └── manage-applications.html
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 🔐 Security and Access Control
+
+The application uses session-based authentication.
+
+Different users are redirected to different dashboards according to their account type:
+
+```text
+Job Seeker  → Job Seeker Dashboard
+
+Recruiter   → Recruiter Dashboard
+
+Admin       → Admin Dashboard
+```
+
+Protected servlet URLs are controlled through an authentication filter.
+
+Users who are not logged in cannot directly access protected application features.
+
+---
+
+## 🔄 Application Workflow
+
+```text
+User Registration
+       ↓
+     Login
+       ↓
+Role Verification
+       ↓
+ ┌───────────────┬───────────────┬───────────────┐
+ ↓               ↓               ↓
+Job Seeker     Recruiter        Admin
+ ↓               ↓               ↓
+Search Jobs     Post Jobs       Manage Users
+ ↓               ↓               ↓
+Apply Job       Manage Jobs     Manage Jobs
+ ↓               ↓               ↓
+Track Status    Applicants      Applications
+```
+
+---
+
+## 🧪 Testing
+
+The following modules were tested during development:
+
+### Job Seeker
+
+- Registration
+- Login
+- Dashboard
+- Job Search
+- Job Filtering
+- Job Application
+- Duplicate Application Prevention
+- Application Tracking
+- Logout
+
+### Recruiter
+
+- Recruiter Login
+- Recruiter Dashboard
+- Post Job
+- Manage Jobs
+- View Applicants
+- Update Application Status
+
+### Admin
+
+- Admin Login
+- Admin Dashboard
+- Manage Users
+- Update User Status
+- Manage Jobs
+- Update Job Status
+- Manage Applications
+- Update Application Status
+
+---
+
+## ▶️ How to Run
+
+### Requirements
+
+Install the following:
+
+- Java JDK
+- Eclipse IDE
+- Apache Tomcat 10.1
+- Oracle Database
+- Oracle SQL Developer
+- Oracle JDBC Driver
+
+### Steps
+
+1. Clone the repository.
+
+2. Import the project into Eclipse as a Dynamic Web Project.
+
+3. Configure Apache Tomcat 10.1.
+
+4. Add the Oracle JDBC driver.
+
+5. Create the required Oracle database tables.
+
+6. Execute:
+
+```text
+database/jobconnect_database.sql
+```
+
+7. Configure the database connection in:
+
+```text
+DBConnection.java
+```
+
+8. Start the application using Apache Tomcat.
+
+9. Open the application in the browser.
+
+---
+
+## 📂 Database Script
+
+The complete Oracle database setup is available here:
+
+```text
+database/jobconnect_database.sql
+```
+
+It contains:
+
+- Tables
+- Foreign Keys
+- Constraints
+- Sequences
+- Triggers
+- Sample Users
+- Sample Jobs
+- Sample Applications
+- Verification Queries
+
+---
+
+## 🚀 Future Scope
+
+The project can be enhanced with:
+
+- Password encryption
+- Email notifications
+- Resume upload
+- Advanced job recommendations
+- AI-based job matching
+- Recruiter analytics
+- Admin reports
+- REST API integration
+- Cloud deployment
+- Mobile application
+
+---
+
+## 👨‍💻 Developer
+
+**Akash Tiwari**
+
+B.Tech – Computer Science Engineering
+
+---
+
+## 📄 License
+
+This project is developed for educational and portfolio purposes.# JobConnect – Online Job Portal
+
+## 📌 Project Overview
+
+JobConnect is a role-based online job portal developed using **HTML, CSS, Java Servlets, JDBC, Oracle Database, and Apache Tomcat**.
+
+The application connects **Job Seekers, Recruiters, and Administrators** through a single platform for job searching, job posting, online applications, applicant management, and application status tracking.
+
+---
+
+## 🎯 Objectives
+
+- Provide an online platform for job seekers to search and apply for jobs.
+- Allow recruiters to post and manage job openings.
+- Allow recruiters to view applicants and update application status.
+- Provide administrators with centralized control over users, jobs, and applications.
+- Maintain job and application data using an Oracle database.
+- Implement role-based authentication and access control.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Usage |
+|---|---|
+| HTML5 | Frontend structure |
+| CSS3 | User interface and styling |
+| Java | Backend programming |
+| Java Servlets | Server-side request handling |
+| JDBC | Database connectivity |
+| Oracle Database | Data storage |
+| Apache Tomcat 10.1 | Web server |
+| Eclipse | Development environment |
+| Git & GitHub | Version control |
+
+---
+
+## 👥 User Roles
+
+### 1. Job Seeker
+
+Job seekers can:
+
+- Register an account
+- Login securely
+- Search available jobs
+- Filter jobs by keyword, location, and experience
+- View job details
+- Apply for jobs
+- View submitted applications
+- Track application status
+- Logout from the system
+
+### 2. Recruiter
+
+Recruiters can:
+
+- Login as a recruiter
+- Access recruiter dashboard
+- Post new jobs
+- Manage their posted jobs
+- View applicants
+- Update application status
+- Manage recruitment activities
+
+### 3. Administrator
+
+Administrators can:
+
+- Access admin dashboard
+- Manage users
+- Activate or deactivate users
+- Manage jobs
+- Open or close jobs
+- Manage applications
+- Update application status
+- Monitor the overall system
+
+---
+
+## ⭐ Main Features
+
+- User Registration
+- User Login
+- Role-Based Dashboard
+- Job Search
+- Job Filtering
+- Job Details
+- Online Job Application
+- Duplicate Application Prevention
+- Application Tracking
+- Recruiter Job Posting
+- Applicant Management
+- Application Status Management
+- User Management
+- Job Management
+- Admin Management
+- Session-Based Authentication
+- Logout and Session Invalidation
+
+---
+
+## 🗄️ Database Design
+
+The project uses **Oracle Database**.
+
+### Main Tables
+
+```text
+USERS
+JOBS1
+APPLICATIONS
+```
+
+### USERS
+
+Stores information about registered users.
+
+Important fields:
+
+```text
+USER_ID
+FIRST_NAME
+LAST_NAME
+EMAIL
+PHONE
+PASSWORD
+ACCOUNT_TYPE
+STATUS
+```
+
+### JOBS1
+
+Stores job posting information.
+
+Important fields:
+
+```text
+JOB_ID
+JOB_TITLE
+COMPANY_NAME
+LOCATION
+SALARY
+EXPERIENCE
+SKILLS
+DESCRIPTION
+RECRUITER_ID
+STATUS
+POSTED_DATE
+```
+
+### APPLICATIONS
+
+Stores job applications submitted by job seekers.
+
+Important fields:
+
+```text
+APPLICATION_ID
+USER_ID
+JOB_ID
+APPLIED_DATE
+STATUS
+```
+
+### Database Relationships
+
+```text
+USERS
+  │
+  ├──────────────┐
+  │              │
+  ▼              ▼
+JOBS1       APPLICATIONS
+  │              │
+  └──────────────┘
+```
+
+The `APPLICATIONS` table connects users with jobs through foreign keys.
+
+---
+
+## 🔢 Sequences and Triggers
+
+The project uses Oracle sequences and triggers for automatic ID generation.
+
+### Sequences
+
+```text
+USERS_SEQ
+JOBS1_SEQ
+APPLICATIONS_SEQ
+```
+
+### Triggers
+
+```text
+USERS_TRIGGER
+JOBS1_TRIGGER
+APPLICATIONS_TRIGGER
+```
+
+These automatically generate IDs when new records are inserted.
+
+---
+
+## 📁 Project Structure
+
+```text
+JobConnect1
+│
+├── database
+│   └── jobconnect_database.sql
+│
+├── src
+│   └── main
+│       ├── java
+│       │   └── com
+│       │       └── jobconnect
+│       │           ├── DBConnection.java
+│       │           └── servlet
+│       │               ├── LoginServlet.java
+│       │               ├── LogoutServlet.java
+│       │               ├── RegisterServlet.java
+│       │               ├── JobServlet.java
+│       │               ├── ApplyJobServlet.java
+│       │               ├── ApplicationServlet.java
+│       │               ├── PostJobServlet.java
+│       │               ├── ManageJobsServlet.java
+│       │               ├── ApplicantsServlet.java
+│       │               ├── UpdateApplicationServlet.java
+│       │               ├── ManageUsersServlet.java
+│       │               └── ...
+│       │
+│       └── webapp
+│           ├── index.html
+│           ├── login.html
+│           ├── register.html
+│           ├── jobs.html
+│           ├── job-details.html
+│           ├── dashboard.html
+│           ├── applications.html
+│           ├── recruiter-dashboard.html
+│           ├── post-job.html
+│           ├── manage-jobs.html
+│           ├── applicants.html
+│           ├── admin-dashboard.html
+│           ├── manage-users.html
+│           ├── admin-jobs.html
+│           └── manage-applications.html
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 🔐 Security and Access Control
+
+The application uses session-based authentication.
+
+Different users are redirected to different dashboards according to their account type:
+
+```text
+Job Seeker  → Job Seeker Dashboard
+
+Recruiter   → Recruiter Dashboard
+
+Admin       → Admin Dashboard
+```
+
+Protected servlet URLs are controlled through an authentication filter.
+
+Users who are not logged in cannot directly access protected application features.
+
+---
+
+## 🔄 Application Workflow
+
+```text
+User Registration
+       ↓
+     Login
+       ↓
+Role Verification
+       ↓
+ ┌───────────────┬───────────────┬───────────────┐
+ ↓               ↓               ↓
+Job Seeker     Recruiter        Admin
+ ↓               ↓               ↓
+Search Jobs     Post Jobs       Manage Users
+ ↓               ↓               ↓
+Apply Job       Manage Jobs     Manage Jobs
+ ↓               ↓               ↓
+Track Status    Applicants      Applications
+```
+
+---
+
+## 🧪 Testing
+
+The following modules were tested during development:
+
+### Job Seeker
+
+- Registration
+- Login
+- Dashboard
+- Job Search
+- Job Filtering
+- Job Application
+- Duplicate Application Prevention
+- Application Tracking
+- Logout
+
+### Recruiter
+
+- Recruiter Login
+- Recruiter Dashboard
+- Post Job
+- Manage Jobs
+- View Applicants
+- Update Application Status
+
+### Admin
+
+- Admin Login
+- Admin Dashboard
+- Manage Users
+- Update User Status
+- Manage Jobs
+- Update Job Status
+- Manage Applications
+- Update Application Status
+
+---
+
+## ▶️ How to Run
+
+### Requirements
+
+Install the following:
+
+- Java JDK
+- Eclipse IDE
+- Apache Tomcat 10.1
+- Oracle Database
+- Oracle SQL Developer
+- Oracle JDBC Driver
+
+### Steps
+
+1. Clone the repository.
+
+2. Import the project into Eclipse as a Dynamic Web Project.
+
+3. Configure Apache Tomcat 10.1.
+
+4. Add the Oracle JDBC driver.
+
+5. Create the required Oracle database tables.
+
+6. Execute:
+
+```text
+database/jobconnect_database.sql
+```
+
+7. Configure the database connection in:
+
+```text
+DBConnection.java
+```
+
+8. Start the application using Apache Tomcat.
+
+9. Open the application in the browser.
+
+---
+
+## 📂 Database Script
+
+The complete Oracle database setup is available here:
+
+```text
+database/jobconnect_database.sql
+```
+
+It contains:
+
+- Tables
+- Foreign Keys
+- Constraints
+- Sequences
+- Triggers
+- Sample Users
+- Sample Jobs
+- Sample Applications
+- Verification Queries
+
+---
+
+## 🚀 Future Scope
+
+The project can be enhanced with:
+
+- Password encryption
+- Email notifications
+- Resume upload
+- Advanced job recommendations
+- AI-based job matching
+- Recruiter analytics
+- Admin reports
+- REST API integration
+- Cloud deployment
+- Mobile application
+
+---
+
+## 👨‍💻 Developer
+
+**Akash Tiwari**
+
+B.Tech – Computer Science Engineering
+
+---
+
+## 📄 License
+
+This project is developed for educational and portfolio purposes.# JobConnect – Online Job Portal
+
+## 📌 Project Overview
+
 **JobConnect** is a role-based online job portal developed using **HTML, CSS, Java Servlets, JDBC, Oracle Database, and Apache Tomcat**.
 
 The application connects three types of users:
